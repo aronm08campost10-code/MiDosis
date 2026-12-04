@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial — MiDosis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d71cbd1c0b62513===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0284C7',
+        'on-primary': '#131313',
+        'primary-container': '#E0F2FE',
+        'on-primary-container': '#003351',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#D23C3C',
+        'error-surface': '#FEF2F2',
+        'error-text': '#B91A24',
+        'warning': '#A06707',
+        'warning-surface': '#FFEEDE',
+        'warning-text': '#855300',
+        'success': '#12853D',
+        'success-surface': '#DCFCE7',
+        'success-text': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen bg-surface flex flex-col max-w-md mx-auto">
+
+    <!-- Encabezado -->
+    <header class="bg-surface-card border-b border-outline px-page-margin py-gutter-md flex items-center gap-gutter-md sticky top-0 z-10">
+      <div class="w-9 h-9 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 4H14V10H20V14H14V20H10V14H4V10H10V4Z" fill="#FFFFFF"></path>
+        </svg>
+      </div>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Historial</h1>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Buscador -->
+      <div data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center">
+        <span class="material-symbols-outlined text-on-surface-muted absolute left-3.5 text-[20px]" aria-hidden="true">search</span>
+        <input type="search" aria-label="Buscar medicamento o paciente" placeholder="Buscar medicamento o paciente…" class="w-full h-11 pl-10 pr-3.5 rounded bg-surface-card border border-outline-strong font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <!-- Chips de filtro -->
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtrar por fecha">
+        <button type="button" class="px-3 py-1.5 rounded-full bg-surface-card border border-outline text-on-surface-muted font-label text-label-md hover:bg-surface-muted">
+          Hoy
+        </button>
+        <button type="button" class="px-3 py-1.5 rounded-full bg-surface-card border border-outline text-on-surface-muted font-label text-label-md hover:bg-surface-muted">
+          Esta semana
+        </button>
+        <button type="button" class="px-3 py-1.5 rounded-full bg-surface-card border border-outline text-on-surface-muted font-label text-label-md hover:bg-surface-muted">
+          Mes
+        </button>
+        <button type="button" aria-pressed="true" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">
+          Todo
+        </button>
+      </div>
+
+      <!-- Tarjeta resumen azul clara -->
+      <section class="bg-primary-container rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container">Registro local: 3 cálculos</span>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md bg-error-surface text-error-text border border-error px-2.5 py-0.5 rounded-full">1 con alerta</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md bg-surface-card text-on-surface border border-outline px-2.5 py-0.5 rounded-full">1 por edad</span>
+        </div>
+      </section>
+
+      <!-- Lista de cálculos -->
+      <div class="flex flex-col gap-gutter-md">
+
+        <!-- Tarjeta 1: Dexametasona -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-9 h-9 rounded bg-error-surface text-error-text flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">medication_liquid</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dexametasona</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Hoy, 11:20 · Jarabe · 30 kg</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-error-text tabular-nums shrink-0">22,50 mL</span>
+          </header>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted bg-surface-muted px-2.5 py-1.5 rounded-sm">
+            (30,0 kg × 0.3 mg/kg ÷ 2 mg) × 5 mL = 22,50 mL
+          </p>
+          <footer class="flex items-center justify-between pt-2 border-t border-outline">
+            <button type="button" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Recalcular</span>
+            </button>
+            <button type="button" aria-label="Eliminar registro" class="w-9 h-9 rounded text-on-surface-muted hover:text-error-text hover:bg-error-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Tarjeta 2: Ceftriaxona -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">vaccines</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ceftriaxona</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Hoy, 10:05 · Ampolla · 20 kg</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums shrink-0">4,00 mL</span>
+          </header>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted bg-surface-muted px-2.5 py-1.5 rounded-sm">
+            400 mg ÷ 100 mg/mL = 4 mL
+          </p>
+          <footer class="flex items-center justify-between pt-2 border-t border-outline">
+            <button type="button" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Recalcular</span>
+            </button>
+            <button type="button" aria-label="Eliminar registro" class="w-9 h-9 rounded text-on-surface-muted hover:text-error-text hover:bg-error-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Tarjeta 3: Dextrometorfano -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">medication_liquid</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dextrometorfano</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Ayer, 17:40 · Jarabe · 5 años</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums shrink-0">0,83 – 2,5 mL</span>
+          </header>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted bg-surface-muted px-2.5 py-1.5 rounded-sm">
+            4 – 6 años · 15 mg/5 mL · c/4 – 8 h
+          </p>
+          <footer class="flex items-center justify-between pt-2 border-t border-outline">
+            <button type="button" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Recalcular</span>
+            </button>
+            <button type="button" aria-label="Eliminar registro" class="w-9 h-9 rounded text-on-surface-muted hover:text-error-text hover:bg-error-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+            </button>
+          </footer>
+        </article>
+
+      </div>
+
+      <!-- Pie -->
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center">
+        Los cálculos se guardan solo en este dispositivo.
+      </p>
+
+    </main>
+
+    <!-- Barra inferior con 4 pestañas -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 bg-surface-card border-t border-outline z-20">
+      <div class="max-w-md mx-auto grid grid-cols-4 py-gutter-sm px-gutter-sm">
+        <a href="#calcular" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+          <span class="px-3 py-0.5 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calculate</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Calcular</span>
+        </a>
+        <a href="#historial" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-on-primary-container">
+          <span class="px-3 py-0.5 rounded-full bg-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Historial</span>
+        </a>
+        <a href="#farmacos" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+          <span class="px-3 py-0.5 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medication</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Fármacos</span>
+        </a>
+        <a href="#perfil" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+          <span class="px-3 py-0.5 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Perfil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

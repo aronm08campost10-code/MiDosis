@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultado del cálculo (con alerta) — MiDosis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d71cbd1c0b62513===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0284C7',
+        'on-primary': '#131313',
+        'primary-container': '#E0F2FE',
+        'on-primary-container': '#003351',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#D23C3C',
+        'error-surface': '#FEF2F2',
+        'error-text': '#B91A24',
+        'warning': '#A06707',
+        'warning-surface': '#FFEEDE',
+        'warning-text': '#855300',
+        'success': '#12853D',
+        'success-surface': '#DCFCE7',
+        'success-text': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen bg-surface flex flex-col max-w-md mx-auto">
+
+    <!-- Encabezado con botón volver -->
+    <header class="bg-surface-card border-b border-outline px-page-margin py-gutter-md flex items-center gap-gutter-sm sticky top-0 z-10">
+      <button data-component-id="button-back" data-component-type="button" data-component-variant="tertiary" type="button" aria-label="Volver" class="w-10 h-10 rounded bg-transparent text-on-surface inline-flex items-center justify-center hover:bg-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Resultado del cálculo</h1>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Banner rojo arriba -->
+      <div role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="bg-error-surface border-[1.5px] border-error rounded-md p-gutter-lg flex items-start gap-3 text-error-text">
+        <span class="material-symbols-outlined text-error text-[22px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-pretty">
+          ALERTA DE DOSIS MÁXIMA – 22,50 mL supera el máximo registrado de 20 mL para este medicamento.
+        </span>
+      </div>
+
+      <!-- Tarjeta principal -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">medication_liquid</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Jarabe</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Dexametasona</h2>
+            </div>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md bg-error-surface text-error-text border border-error px-2.5 py-1 rounded-full shrink-0">
+            Sobre el máximo
+          </span>
+        </header>
+
+        <!-- Caja azul clara con dosis calculada -->
+        <div class="bg-primary-container rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Dosis calculada</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md bg-surface-card text-on-surface px-2.5 py-0.5 rounded-full border border-outline">C/24 x 1-3 d</span>
+          </div>
+          <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary-container tabular-nums">22,50 mL</span>
+        </div>
+
+        <!-- Barra de límite -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Límite registrado: 20 mL</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-error-surface overflow-hidden">
+            <div class="w-full h-full bg-error rounded-full"></div>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-error-text tabular-nums">
+            0 mL – 22,50 mL calculado – 20 mL
+          </span>
+        </div>
+
+        <!-- Tres cuadros: Peso, Dosis, Total -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="bg-surface-muted rounded p-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Peso</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">30 kg</span>
+          </div>
+          <div class="bg-surface-muted rounded p-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Dosis</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">0,3 mg/kg</span>
+          </div>
+          <div class="bg-surface-muted rounded p-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Total</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">9,00 mg</span>
+          </div>
+        </div>
+
+        <!-- Fila Presentación -->
+        <div class="pt-gutter-sm border-t border-outline flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Presentación</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">2 mg / 5 mL</span>
+        </div>
+      </article>
+
+      <!-- Tarjeta Cómo se calculó -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cómo se calculó</h2>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-muted px-3 py-2.5 rounded-sm border border-outline">
+          (30,0 kg × 0.3 mg/kg ÷ 2 mg) × 5 mL = 22,50 mL
+        </p>
+      </article>
+
+      <!-- Botones -->
+      <div class="flex flex-col gap-gutter-md">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-[52px] px-6 rounded bg-primary text-on-primary inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:opacity-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Guardar en historial</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full h-[52px] px-6 rounded bg-surface-card text-on-surface border border-outline-strong inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">content_copy</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Copiar resumen</span>
+        </button>
+
+        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="w-full h-[44px] px-4 rounded bg-transparent text-on-primary-container inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Hacer otro cálculo</span>
+        </button>
+      </div>
+
+      <!-- Pie -->
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center pb-4">
+        Verifica siempre con tu criterio clínico.
+      </p>
+
+    </main>
+  </div>
+
+
+</body></html>

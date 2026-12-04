@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0284C7;
+  --color-on-primary: #131313;
+  --color-primary-container: #E0F2FE;
+  --color-on-primary-container: #003351;
+  --color-secondary: #2563EB;
+  --color-on-secondary: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-surface-card: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+  --color-on-surface: #0F172A;
+  --color-on-surface-muted: #627188;
+  --color-outline: #E2E8F0;
+  --color-outline-strong: #CBD5E1;
+  --color-error: #D23C3C;
+  --color-error-surface: #FEF2F2;
+  --color-error-text: #B91A24;
+  --color-warning: #A06707;
+  --color-warning-surface: #FFEEDE;
+  --color-warning-text: #855300;
+  --color-success: #12853D;
+  --color-success-surface: #DCFCE7;
+  --color-success-text: #166534;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

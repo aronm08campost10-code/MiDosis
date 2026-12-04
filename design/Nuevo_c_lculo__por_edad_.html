@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo cálculo (por edad) — MiDosis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d71cbd1c0b62513===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0284C7',
+        'on-primary': '#131313',
+        'primary-container': '#E0F2FE',
+        'on-primary-container': '#003351',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#D23C3C',
+        'error-surface': '#FEF2F2',
+        'error-text': '#B91A24',
+        'warning': '#A06707',
+        'warning-surface': '#FFEEDE',
+        'warning-text': '#855300',
+        'success': '#12853D',
+        'success-surface': '#DCFCE7',
+        'success-text': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen bg-surface flex flex-col max-w-md mx-auto">
+
+    <!-- Encabezado -->
+    <header class="bg-surface-card border-b border-outline px-page-margin py-gutter-md flex items-center gap-gutter-md sticky top-0 z-10">
+      <div class="w-9 h-9 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 4H14V10H20V14H14V20H10V14H4V10H10V4Z" fill="#FFFFFF"></path>
+        </svg>
+      </div>
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Nuevo cálculo</h1>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Control segmentado superior: Por peso | Por edad (activo) -->
+      <div role="tablist" aria-label="Modo de cálculo" class="bg-surface-muted p-1 rounded-md border border-outline grid grid-cols-2 gap-1">
+        <button type="button" role="tab" aria-selected="false" class="bg-transparent text-on-surface-muted rounded py-2.5 px-3 text-center transition-colors duration-state-change ease-state-change hover:text-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Por peso</span>
+        </button>
+        <button type="button" role="tab" aria-selected="true" class="bg-surface-card text-on-surface border border-outline rounded py-2.5 px-3 text-center transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Por edad</span>
+        </button>
+      </div>
+
+      <!-- Formulario de consulta por edad -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1.5">
+          <label for="edad-med-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Medicamento</label>
+          <select id="edad-med-select" class="w-full min-h-[48px] px-3.5 py-2.5 rounded bg-surface-card border border-outline-strong font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="Dextrometorfano" selected>Dextrometorfano</option>
+            <option value="Cloperastina">Cloperastina</option>
+            <option value="Hedera helix">Hedera helix</option>
+            <option value="Acetilcisteína">Acetilcisteína</option>
+            <option value="Lactulosa">Lactulosa</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="edad-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Edad del paciente</label>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="edad-minus" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Disminuir edad en 1 año" class="w-11 h-11 shrink-0 rounded bg-surface-card border border-outline-strong text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-muted active:scale-[0.98]">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+            </button>
+
+            <div class="relative flex-1 flex items-center">
+              <input id="edad-input" type="number" min="1" max="100" value="5" inputmode="numeric" class="w-full h-11 pl-3.5 pr-14 rounded bg-surface-card border border-outline-strong font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted absolute right-3.5 pointer-events-none">años</span>
+            </div>
+
+            <button id="edad-plus" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Aumentar edad en 1 año" class="w-11 h-11 shrink-0 rounded bg-surface-card border border-outline-strong text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-muted active:scale-[0.98]">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-[52px] px-6 rounded bg-primary text-on-primary inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-[0.99]">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Consultar dosis</span>
+        </button>
+      </article>
+
+      <!-- Tarjeta de resultado de ejemplo -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">4 – 6 años · DEXTROMETORFANO</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full shrink-0">4 – 8 h</span>
+        </header>
+
+        <div class="bg-primary-container rounded p-gutter-lg flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Volumen</span>
+          <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary-container tabular-nums">0,83 – 2,5 mL</span>
+        </div>
+
+        <dl class="divide-y divide-outline">
+          <div class="py-2 flex items-center justify-between gap-2">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Dosis</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium tabular-nums">2,5 – 7,5 mg</dd>
+          </div>
+          <div class="py-2 flex items-center justify-between gap-2">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Presentación</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">15 mg/5 mL</dd>
+          </div>
+          <div class="py-2 flex items-center justify-between gap-2">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Duración</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">5 – 7 días (máx. 7 d)</dd>
+          </div>
+          <div class="py-2 flex items-center justify-between gap-2">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Indicación</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Tos irritativa</dd>
+          </div>
+          <div class="py-2 flex items-center justify-between gap-2">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Mecanismo</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Acción central</dd>
+          </div>
+        </dl>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full h-[52px] px-6 rounded bg-surface-card text-on-surface border border-outline-strong inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Guardar en historial</span>
+        </button>
+      </article>
+
+    </main>
+
+    <!-- Barra inferior con 4 pestañas -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 bg-surface-card border-t border-outline z-20">
+      <div class="max-w-md mx-auto grid grid-cols-4 py-gutter-sm px-gutter-sm">
+        <a href="#calcular" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-on-primary-container">
+          <span class="px-3 py-0.5 rounded-full bg-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calculate</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Calcular</span>
+        </a>
+        <a href="#historial" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+          <span class="px-3 py-0.5 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Historial</span>
+        </a>
+        <a href="#farmacos" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+          <span class="px-3 py-0.5 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medication</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Fármacos</span>
+        </a>
+        <a href="#perfil" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+          <span class="px-3 py-0.5 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Perfil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

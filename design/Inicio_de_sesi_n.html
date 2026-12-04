@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de sesión — MiDosis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d71cbd1c0b62513===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0284C7',
+        'on-primary': '#131313',
+        'primary-container': '#E0F2FE',
+        'on-primary-container': '#003351',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#D23C3C',
+        'error-surface': '#FEF2F2',
+        'error-text': '#B91A24',
+        'warning': '#A06707',
+        'warning-surface': '#FFEEDE',
+        'warning-text': '#855300',
+        'success': '#12853D',
+        'success-surface': '#DCFCE7',
+        'success-text': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen bg-surface max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col justify-center gap-gutter-xl">
+
+    <!-- Logo y título centrado -->
+    <div class="flex flex-col items-center text-center gap-gutter-sm">
+      <div class="w-14 h-14 rounded-lg bg-primary flex items-center justify-center" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 4H14V10H20V14H14V20H10V14H4V10H10V4Z" fill="#FFFFFF"></path>
+        </svg>
+      </div>
+      <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface">MiDosis</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-xs text-pretty">
+        Cálculo de dosis de medicamentos por peso y edad
+      </p>
+    </div>
+
+    <!-- Tarjeta Acceso del personal de salud -->
+    <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+      <header>
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Acceso del personal de salud</h2>
+      </header>
+
+      <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Colegiatura o correo</span>
+          <input type="text" placeholder="CMP 12345 o correo" autocomplete="username" class="h-12 px-3.5 rounded bg-surface-card border border-outline-strong font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Contraseña</label>
+          <div class="relative flex items-center">
+            <input id="login-password" type="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" class="w-full h-12 pl-3.5 pr-12 rounded bg-surface-card border border-outline-strong font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            <button id="toggle-pw" type="button" aria-label="Mostrar contraseña" class="absolute right-2 w-9 h-9 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-muted">
+              <span id="pw-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full h-[52px] px-6 rounded bg-primary text-on-primary inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Iniciar sesión</span>
+        </button>
+      </form>
+    </article>
+
+    <!-- Separador o + Continuar como invitado -->
+    <div class="flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex-1 h-px bg-outline"></div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">o</span>
+        <div class="flex-1 h-px bg-outline"></div>
+      </div>
+
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full h-[52px] px-6 rounded bg-surface-card text-on-surface border border-outline-strong inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:bg-surface-muted active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Continuar como invitado</span>
+      </button>
+    </div>
+
+    <!-- Nota académica -->
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center text-pretty">
+      Prototipo académico. El acceso es de demostración y aún no se verifica con un servidor.
+    </p>
+
+  </main>
+
+  <script>
+    (function () {
+      const pw = document.getElementById('login-password');
+      const btn = document.getElementById('toggle-pw');
+      const icon = document.getElementById('pw-icon');
+      btn.addEventListener('click', () => {
+        const show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        icon.textContent = show ? 'visibility_off' : 'visibility';
+        btn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+      });
+    })();
+  </script>
+
+
+</body></html>

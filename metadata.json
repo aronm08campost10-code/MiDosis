@@ -1,0 +1,6 @@
+{
+  "name": "MiDosis",
+  "description": "Cálculo clínico de dosis de medicamentos por peso y edad",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil — MiDosis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d71cbd1c0b62513===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0284C7',
+        'on-primary': '#131313',
+        'primary-container': '#E0F2FE',
+        'on-primary-container': '#003351',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#D23C3C',
+        'error-surface': '#FEF2F2',
+        'error-text': '#B91A24',
+        'warning': '#A06707',
+        'warning-surface': '#FFEEDE',
+        'warning-text': '#855300',
+        'success': '#12853D',
+        'success-surface': '#DCFCE7',
+        'success-text': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen bg-surface flex flex-col max-w-md mx-auto">
+
+    <!-- Encabezado -->
+    <header class="bg-surface-card border-b border-outline px-page-margin py-gutter-md flex items-center gap-gutter-md sticky top-0 z-10">
+      <div class="w-9 h-9 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 4H14V10H20V14H14V20H10V14H4V10H10V4Z" fill="#FFFFFF"></path>
+        </svg>
+      </div>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Perfil</h1>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Tarjeta usuario -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex items-center justify-between gap-3">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-title text-title-md shrink-0">
+            VP
+          </div>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dra. Valeria Paredes</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">CMP 64821</p>
+          </div>
+        </div>
+        <span data-design-text-token="label-md" class="font-label text-label-md bg-primary-container text-on-primary-container px-3 py-1 rounded-full shrink-0">
+          Médico
+        </span>
+      </article>
+
+      <!-- Tarjeta Rol de uso -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rol de uso</h2>
+        <div role="radiogroup" aria-label="Rol de uso" class="bg-surface-muted p-1 rounded-md border border-outline grid grid-cols-3 gap-1">
+          <button type="button" role="radio" aria-checked="true" class="bg-primary text-on-primary rounded py-2 px-2 text-center font-label text-label-md">
+            Médico
+          </button>
+          <button type="button" role="radio" aria-checked="false" class="bg-transparent text-on-surface-muted rounded py-2 px-2 text-center font-label text-label-md hover:text-on-surface">
+            Practicante
+          </button>
+          <button type="button" role="radio" aria-checked="false" class="bg-transparent text-on-surface-muted rounded py-2 px-2 text-center font-label text-label-md hover:text-on-surface">
+            Salud
+          </button>
+        </div>
+      </article>
+
+      <!-- Tarjeta Base de datos - iR_Calculate -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Base de datos – iR_Calculate</h2>
+        <dl class="divide-y divide-outline">
+          <div class="py-2 flex items-center justify-between">
+            <dt data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Jarabe por peso</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium tabular-nums">36</dd>
+          </div>
+          <div class="py-2 flex items-center justify-between">
+            <dt data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Jarabe por edad</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium tabular-nums">16</dd>
+          </div>
+          <div class="py-2 flex items-center justify-between">
+            <dt data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Gotas</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium tabular-nums">11</dd>
+          </div>
+          <div class="py-2 flex items-center justify-between">
+            <dt data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Ampolla</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium tabular-nums">18</dd>
+          </div>
+          <div class="pt-2.5 flex items-center justify-between">
+            <dt data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total</dt>
+            <dd data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container tabular-nums">81</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Tarjeta Verificación del sistema (CP01-CP08) -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Verificación del sistema (CP01–CP08)</h2>
+        </div>
+        <button type="button" class="w-full h-11 px-4 rounded bg-primary-container text-on-primary-container font-label text-label-md inline-flex items-center justify-center gap-2 hover:opacity-95">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-md">Ejecutar pruebas</span>
+        </button>
+
+        <div class="overflow-x-auto border border-outline rounded">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-muted border-b border-outline">
+              <tr>
+                <th class="py-2 px-2.5 font-label text-label-sm text-on-surface-muted">Caso</th>
+                <th class="py-2 px-2.5 font-label text-label-sm text-on-surface-muted">Esperado</th>
+                <th class="py-2 px-2.5 font-label text-label-sm text-on-surface-muted">Obtenido</th>
+                <th class="py-2 px-2.5 font-label text-label-sm text-on-surface-muted">Estado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr>
+                <td class="py-2 px-2.5 font-mono text-mono-sm text-on-surface">CP01</td>
+                <td class="py-2 px-2.5 font-body text-body-sm text-on-surface tabular-nums">22,50 mL</td>
+                <td class="py-2 px-2.5 font-body text-body-sm text-on-surface tabular-nums">22,50 mL</td>
+                <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded-full bg-success-surface text-success-text font-label text-label-sm">OK</span></td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-mono text-mono-sm text-on-surface">CP02</td>
+                <td class="py-2 px-2.5 font-body text-body-sm text-on-surface tabular-nums">4,00 mL</td>
+                <td class="py-2 px-2.5 font-body text-body-sm text-on-surface tabular-nums">4,00 mL</td>
+                <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded-full bg-success-surface text-success-text font-label text-label-sm">OK</span></td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-mono text-mono-sm text-on-surface">CP03</td>
+                <td class="py-2 px-2.5 font-body text-body-sm text-on-surface tabular-nums">0,83–2,5 mL</td>
+                <td class="py-2 px-2.5 font-body text-body-sm text-on-surface tabular-nums">0,83–2,5 mL</td>
+                <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded-full bg-success-surface text-success-text font-label text-label-sm">OK</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Botón secundario Cerrar sesión -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full h-[52px] px-6 rounded bg-surface-card text-on-surface border border-outline-strong inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Cerrar sesión</span>
+      </button>
+
+      <!-- Pie -->
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center">
+        MiDosis · Prototipo académico
+      </p>
+
+    </main>
+
+    <!-- Barra inferior con 4 pestañas -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 bg-surface-card border-t border-outline z-20">
+      <div class="max-w-md mx-auto grid grid-cols-4 py-gutter-sm px-gutter-sm">
+        <a href="#calcular" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+          <span class="px-3 py-0.5 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calculate</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Calcular</span>
+        </a>
+        <a href="#historial" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+          <span class="px-3 py-0.5 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Historial</span>
+        </a>
+        <a href="#farmacos" class="flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+          <span class="px-3 py-0.5 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medication</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Fármacos</span>
+        </a>
+        <a href="#perfil" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-on-primary-container">
+          <span class="px-3 py-0.5 rounded-full bg-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Perfil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
